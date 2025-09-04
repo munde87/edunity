@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EduUnity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar dashboard-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>EduUnity</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="/events.html" class="nav-link">Events</a>
+                <a href="forums.html" class="nav-link">Forums</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+            </div>
+            <div class="nav-actions">
+                <div class="user-menu">
+                    <img src="/placeholder.svg?height=32&width=32" alt="User" class="user-avatar">
+                    <span>John Doe</span>
+                    <div class="dropdown">
+                        <a href="profile.html">Profile</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Welcome back, John!</h1>
+            <p>Here's what's happening in your academic community</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Quick Stats -->
+            <div class="dashboard-card stats-card">
+                <h3>Quick Stats</h3>
+                <div class="stats-list">
+                    <div class="stat-item">
+                        <span class="stat-label">Active Forums</span>
+                        <span class="stat-value">12</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Upcoming Events</span>
+                        <span class="stat-value">5</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Active Projects</span>
+                        <span class="stat-value">3</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Network Connections</span>
+                        <span class="stat-value">47</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Forums -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3>Recent Forum Activity</h3>
+                    <a href="forums.html" class="view-all">View All</a>
+                </div>
+                <div class="forum-list">
+                    <div class="forum-item">
+                        <div class="forum-info">
+                            <h4>Machine Learning Study Group</h4>
+                            <p>Latest: Discussion on neural networks</p>
+                            <span class="forum-meta">Computer Science • 2 hours ago</span>
+                        </div>
+                        <div class="forum-stats">
+                            <span>24 replies</span>
+                        </div>
+                    </div>
+                    <div class="forum-item">
+                        <div class="forum-info">
+                            <h4>Startup Ideas Brainstorm</h4>
+                            <p>Latest: EdTech innovation discussion</p>
+                            <span class="forum-meta">Business • 4 hours ago</span>
+                        </div>
+                        <div class="forum-stats">
+                            <span>18 replies</span>
+                        </div>
+                    </div>
+                    <div class="forum-item">
+                        <div class="forum-info">
+                            <h4>Research Paper Reviews</h4>
+                            <p>Latest: Climate change research</p>
+                            <span class="forum-meta">Environmental Science • 1 day ago</span>
+                        </div>
+                        <div class="forum-stats">
+                            <span>31 replies</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Events -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3>Upcoming Events</h3>
+                    <a href="events.html" class="view-all">View All</a>
+                </div>
+                <div class="event-list">
+                    <div class="event-item">
+                        <div class="event-date">
+                            <span class="day">15</span>
+                            <span class="month">Dec</span>
+                        </div>
+                        <div class="event-info">
+                            <h4>AI & Ethics Symposium</h4>
+                            <p>MIT Campus • 2:00 PM</p>
+                            <span class="event-type">Conference</span>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-date">
+                            <span class="day">18</span>
+                            <span class="month">Dec</span>
+                        </div>
+                        <div class="event-info">
+                            <h4>Startup Pitch Competition</h4>
+                            <p>Stanford Hub • 6:00 PM</p>
+                            <span class="event-type">Competition</span>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-date">
+                            <span class="day">22</span>
+                            <span class="month">Dec</span>
+                        </div>
+                        <div class="event-info">
+                            <h4>Research Collaboration Meet</h4>
+                            <p>Virtual • 3:00 PM</p>
+                            <span class="event-type">Workshop</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Projects -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3>Your Active Projects</h3>
+                    <a href="projects.html" class="view-all">View All</a>
+                </div>
+                <div class="project-list">
+                    <div class="project-item">
+                        <div class="project-info">
+                            <h4>EcoTracker Mobile App</h4>
+                            <p>Environmental monitoring application</p>
+                            <div class="project-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 75%"></div>
+                                </div>
+                                <span>75% Complete</span>
+                            </div>
+                        </div>
+                        <div class="project-team">
+                            <img src="/placeholder.svg?height=24&width=24" alt="Team member">
+                            <img src="/placeholder.svg?height=24&width=24" alt="Team member">
+                            <img src="/placeholder.svg?height=24&width=24" alt="Team member">
+                            <span>+2</span>
+                        </div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-info">
+                            <h4>Blockchain Voting System</h4>
+                            <p>Secure digital voting platform</p>
+                            <div class="project-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 45%"></div>
+                                </div>
+                                <span>45% Complete</span>
+                            </div>
+                        </div>
+                        <div class="project-team">
+                            <img src="/placeholder.svg?height=24&width=24" alt="Team member">
+                            <img src="/placeholder.svg?height=24&width=24" alt="Team member">
+                            <span>+1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashborad.js"></script>
+</body>
+</html>

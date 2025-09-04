@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - EduUnity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>EduUnity</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="events.html" class="nav-link active">Events</a>
+                <a href="forums.html" class="nav-link">Forums</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+            </div>
+            <div class="nav-actions">
+                <div class="user-menu">
+                    <img src="/placeholder.svg?height=32&width=32" alt="User" class="user-avatar">
+                    <span>John Doe</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1>Events</h1>
+            <p>Discover and participate in academic events, workshops, and conferences</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section">
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="event-type">Event Type</label>
+                    <select id="event-type">
+                        <option value="">All Types</option>
+                        <option value="conference">Conference</option>
+                        <option value="workshop">Workshop</option>
+                        <option value="seminar">Seminar</option>
+                        <option value="competition">Competition</option>
+                        <option value="networking">Networking</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="college-filter">College</label>
+                    <select id="college-filter">
+                        <option value="">All Colleges</option>
+                        <option value="mit">MIT</option>
+                        <option value="stanford">Stanford</option>
+                        <option value="harvard">Harvard</option>
+                        <option value="berkeley">UC Berkeley</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="department-filter">Department</label>
+                    <select id="department-filter">
+                        <option value="">All Departments</option>
+                        <option value="cs">Computer Science</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="business">Business</option>
+                        <option value="arts">Arts & Humanities</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="applyFilters()">Apply Filters</button>
+            </div>
+        </div>
+
+        <!-- Event Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('upcoming')">Upcoming Events</button>
+            <button class="tab-button" onclick="showTab('past')">Past Events</button>
+            <button class="tab-button" onclick="showTab('gallery')">Event Gallery</button>
+        </div>
+
+        <!-- Upcoming Events -->
+        <div id="upcoming-tab" class="tab-content active">
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="/placeholder.svg?height=200&width=300" alt="AI Conference">
+                        <div class="event-badge">Conference</div>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-date">December 15, 2024 • 2:00 PM</div>
+                        <h3>AI & Ethics Symposium</h3>
+                        <p>Join leading researchers and ethicists for a comprehensive discussion on the future of AI and its ethical implications.</p>
+                        <div class="event-meta">
+                            <span class="event-location">MIT Campus, Building 32</span>
+                            <span class="event-organizer">Computer Science Dept.</span>
+                        </div>
+                        <div class="event-actions">
+                            <button class="btn btn-primary">Register</button>
+                            <button class="btn btn-outline">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="/placeholder.svg?height=200&width=300" alt="Startup Pitch">
+                        <div class="event-badge">Competition</div>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-date">December 18, 2024 • 6:00 PM</div>
+                        <h3>Startup Pitch Competition</h3>
+                        <p>Present your innovative startup ideas to a panel of investors and industry experts. Win funding and mentorship opportunities.</p>
+                        <div class="event-meta">
+                            <span class="event-location">Stanford Innovation Hub</span>
+                            <span class="event-organizer">Business School</span>
+                        </div>
+                        <div class="event-actions">
+                            <button class="btn btn-primary">Register</button>
+                            <button class="btn btn-outline">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="/placeholder.svg?height=200&width=300" alt="Research Meet">
+                        <div class="event-badge">Workshop</div>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-date">December 22, 2024 • 3:00 PM</div>
+                        <h3>Research Collaboration Meet</h3>
+                        <p>Connect with researchers across disciplines to explore collaboration opportunities and share ongoing projects.</p>
+                        <div class="event-meta">
+                            <span class="event-location">Virtual Event</span>
+                            <span class="event-organizer">Research Office</span>
+                        </div>
+                        <div class="event-actions">
+                            <button class="btn btn-primary">Register</button>
+                            <button class="btn btn-outline">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Past Events -->
+        <div id="past-tab" class="tab-content">
+            <div class="events-grid">
+                <div class="event-card past-event">
+                    <div class="event-image">
+                        <img src="/placeholder.svg?height=200&width=300" alt="Tech Summit">
+                        <div class="event-badge">Conference</div>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-date">November 28, 2024</div>
+                        <h3>Future Tech Summit 2024</h3>
+                        <p>A comprehensive look at emerging technologies and their impact on society.</p>
+                        <div class="event-meta">
+                            <span class="event-attendance">250 attendees</span>
+                            <span class="event-rating">★★★★★ 4.8/5</span>
+                        </div>
+                        <div class="event-actions">
+                            <button class="btn btn-outline">View Summary</button>
+                            <button class="btn btn-outline">Download Materials</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Event Gallery -->
+        <div id="gallery-tab" class="tab-content">
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="/placeholder.svg?height=250&width=350" alt="Conference">
+                    <div class="gallery-overlay">
+                        <h4>AI Ethics Symposium</h4>
+                        <p>November 2024</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="/placeholder.svg?height=250&width=350" alt="Workshop">
+                    <div class="gallery-overlay">
+                        <h4>Innovation Workshop</h4>
+                        <p>October 2024</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="/placeholder.svg?height=250&width=350" alt="Networking">
+                    <div class="gallery-overlay">
+                        <h4>Student Networking Night</h4>
+                        <p>September 2024</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="events.js"></script>
+</body>
+</html>
